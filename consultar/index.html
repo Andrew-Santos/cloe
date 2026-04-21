@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confirmações — Aniversário da Cloe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush: #f5c6d0;
+      --rose: #e8879a;
+      --deep-rose: #c45c75;
+      --cream: #fdf6f0;
+      --gold: #d4a04a;
+      --gold-light: #f0d58c;
+      --text-dark: #3a2030;
+      --text-mid: #7a4a5a;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--deep-rose), #a03558);
+      color: var(--white);
+      text-align: center;
+      padding: 2.5rem 1.5rem 2rem;
+    }
+
+    header .top-label {
+      font-size: .7rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: .6rem;
+    }
+
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin-bottom: .3rem;
+    }
+
+    header p {
+      font-style: italic;
+      color: rgba(255,255,255,.75);
+      font-size: 1rem;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid rgba(232,135,154,.2);
+      border-radius: 18px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(196,92,117,.08);
+      transition: transform .2s;
+    }
+
+    .stat-card:hover { transform: translateY(-3px); }
+
+    .stat-card .stat-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+
+    .stat-card .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--deep-rose);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .stat-card .stat-label {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+
+    /* ── TOOLBAR ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .toolbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+    }
+
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--white);
+      border: 1.5px solid var(--rose);
+      color: var(--deep-rose);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .9rem;
+      padding: .55rem 1.2rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn-refresh:hover { background: #fff0f3; transform: scale(1.03); }
+    .btn-refresh svg { transition: transform .4s; }
+    .btn-refresh.spinning svg { transform: rotate(360deg); }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid rgba(232,135,154,.18);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 28px rgba(196,92,117,.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(90deg, #fde8ee, #fdf3e8);
+    }
+
+    thead th {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-size: .68rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      font-weight: 400;
+    }
+
+    thead th.center { text-align: center; }
+
+    tbody tr {
+      border-top: 1px solid rgba(232,135,154,.1);
+      transition: background .15s;
+    }
+
+    tbody tr:hover { background: #fff8f9; }
+
+    tbody td {
+      padding: .9rem 1.2rem;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    tbody td.center { text-align: center; }
+
+    td.num {
+      font-family: 'Playfair Display', serif;
+      color: var(--rose);
+      font-size: 1rem;
+      width: 60px;
+    }
+
+    td.date-col {
+      font-size: .85rem;
+      color: var(--text-mid);
+      font-style: italic;
+    }
+
+    /* ── EMPTY / LOADING / ERROR ── */
+    .state-row td {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-mid);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    .state-row .state-icon { font-size: 2.5rem; display: block; margin-bottom: .6rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .78rem;
+      color: var(--text-mid);
+      border-top: 1px solid rgba(232,135,154,.15);
+      letter-spacing: .08em;
+    }
+
+    footer span { color: var(--rose); }
+
+    @media (max-width: 480px) {
+      td.date-col { display: none; }
+      thead th.hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="top-label">✦ Painel administrativo ✦</p>
+    <h1>1 Aninho da Cloe 🎀</h1>
+    <p>Confirmações de presença</p>
+  </header>
+
+  <main>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">🎉</div>
+        <div class="stat-number" id="totalCount">—</div>
+        <div class="stat-label">Confirmados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-number" id="lastDate">—</div>
+        <div class="stat-label">Última confirmação</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <span class="toolbar-title">Lista de convidados</span>
+      <button class="btn-refresh" id="btnRefresh" onclick="carregar()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Atualizar
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th class="hide-mobile center">Data de confirmação</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="state-row">
+            <td colspan="3">
+              <span class="state-icon">⏳</span>
+              Carregando confirmações...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer>
+    Feito com <span>♥</span> para a pequena Cloe &nbsp;·&nbsp; 1 Aninho
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://owpboqevrtthsupugcrt.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93cGJvcWV2cnR0aHN1cHVnY3J0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM5MjY4MDQsImV4cCI6MjA2OTUwMjgwNH0.7RjkVOUT6ByewP0D6FgHQjZDCoi4GYnGT6BMj794MfQ';
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
+        + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatShort(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      const diff = Math.floor((Date.now() - d) / 60000);
+      if (diff < 1)   return 'agora mesmo';
+      if (diff < 60)  return `há ${diff} min`;
+      if (diff < 1440) return `há ${Math.floor(diff/60)}h`;
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+    }
+
+    async function carregar() {
+      const tbody   = document.getElementById('tableBody');
+      const btn     = document.getElementById('btnRefresh');
+      const totalEl = document.getElementById('totalCount');
+      const lastEl  = document.getElementById('lastDate');
+
+      btn.classList.add('spinning');
+      tbody.innerHTML = `<tr class="state-row"><td colspan="3"><span class="state-icon">⏳</span>Buscando dados...</td></tr>`;
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/cloe?select=id,nome,created_at&order=created_at.desc`,
+          {
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': `Bearer ${SUPABASE_KEY}`
+            }
+          }
+        );
+
+        if (!res.ok) throw new Error('Erro na requisição');
+        const data = await res.json();
+
+        // Stats
+        totalEl.textContent = data.length;
+        lastEl.textContent  = data.length ? formatShort(data[0].created_at) : '—';
+
+        // Table
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr class="state-row"><td colspan="3"><span class="state-icon">🌸</span>Nenhuma confirmação ainda.</td></tr>`;
+        } else {
+          tbody.innerHTML = data.map((row, i) => `
+            <tr>
+              <td class="num">${data.length - i}</td>
+              <td>${row.nome || '<em style="color:var(--text-mid)">sem nome</em>'}</td>
+              <td class="date-col center hide-mobile">${formatDate(row.created_at)}</td>
+            </tr>
+          `).join('');
+        }
+
+      } catch (err) {
+        totalEl.textContent = '!';
+        tbody.innerHTML = `<tr class="state-row"><td colspan="3"><span class="state-icon">😢</span>Erro ao carregar. Tente novamente.</td></tr>`;
+      } finally {
+        setTimeout(() => btn.classList.remove('spinning'), 400);
+      }
+    }
+
+    // Auto-load
+    carregar();
+    // Auto-refresh every 30s
+    setInterval(carregar, 30000);
+  </script>
+</body>
+</html>
