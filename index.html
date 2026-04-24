@@ -44,7 +44,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 20;
     }
 
     /* ══════════════════════════════
@@ -330,8 +330,8 @@
     .garden-transition {
       position: relative;
       height: 120px;
-      background: linear-gradient(180deg, #1e0830 0%, var(--cream) 100%);
       overflow: hidden;
+      
     }
 
     .garden-transition svg {
@@ -340,17 +340,18 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(700px, 100vw);
+      
     }
 
     /* ══════════════════════════════
        SEÇÃO INFO
     ══════════════════════════════ */
     .info-section {
-      background: var(--cream);
       padding: 4rem 1.5rem 5rem;
       text-align: center;
       position: relative;
       overflow: hidden;
+
     }
 
     .info-section::before {
@@ -426,6 +427,8 @@
       box-shadow:
         0 2px 12px rgba(142,31,78,.07),
         0 8px 40px rgba(110,59,168,.06);
+
+      z-index: 21;
     }
 
     .info-card::before {
@@ -523,7 +526,6 @@
        SEÇÃO FORM
     ══════════════════════════════ */
     .form-section {
-      background: linear-gradient(160deg, #ffedf8 0%, #f5eeff 40%, #fffbea 100%);
       padding: 5rem 1.5rem 6rem;
       text-align: center;
       position: relative;
@@ -552,7 +554,7 @@
 
     .form-card {
       position: relative;
-      z-index: 2;
+      z-index: 21;
       max-width: 480px;
       margin: 0 auto;
       background: rgba(255,255,255,.92);
@@ -783,7 +785,8 @@
     </div>
 
     <h1 class="hero-name">Cloe</h1>
-    <p class="hero-subtitle">Jardim das Fadas &amp; Borboletas &nbsp;·&nbsp; 1 Aninho</p>
+    <p class="hero-subtitle">1 Aninho</p>
+    <p class="hero-subtitle">Jardim das Fadas &amp; Borboletas</p>
 
     <div class="hero-divider">
       <!-- Borboleta dourada -->
@@ -812,7 +815,13 @@
   </div>
 </section>
 
-<!-- Transição jardim -->
+
+
+<!-- ══════════════════════
+     SEÇÃO INFO
+══════════════════════ -->
+<section class="info-section">
+  <!-- Transição jardim -->
 <div class="garden-transition">
   <svg viewBox="0 0 700 120" fill="none" xmlns="http://www.w3.org/2000/svg">
     <!-- Hastes -->
@@ -869,11 +878,6 @@
   </svg>
 </div>
 
-<!-- ══════════════════════
-     SEÇÃO INFO
-══════════════════════ -->
-<section class="info-section">
-
   <!-- Borboletas de canto -->
   <svg class="corner-butterfly tl" width="70" height="50" viewBox="0 0 70 50">
     <path d="M33 25 C24 12, 5 8, 2 19 C-1 30, 20 36, 33 25Z" fill="#c9a0dc"/>
@@ -924,7 +928,7 @@
         </svg>
       </div>
       <h3>Data</h3>
-      <p class="card-main">Sábado, 31 de Maio</p>
+      <p class="card-main">Domingo, 31 de Maio</p>
       <p class="card-detail">2026</p>
     </div>
 
@@ -992,7 +996,7 @@
     <path d="M80 44 L84 52 M76 48 L88 48" stroke="#f0cc7a" stroke-width="1"/>
   </svg>
 
-  <p class="section-eyebrow">RSVP</p>
+  <p class="section-eyebrow">1 Aninho da Cloe</p>
   <h2 class="section-title" style="margin-bottom:2rem;">Confirme sua Presença</h2>
 
   <div class="form-card">
